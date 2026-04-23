@@ -13,8 +13,8 @@ export default function WishlistPage() {
   if (!session) {
     return (
       <main className="min-h-screen bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-12">
-          <h1 className="text-[32px] font-bold text-text-main mb-10">Wishlists</h1>
+        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-6 md:py-12">
+          <h1 className="text-[24px] md:text-[32px] font-bold text-text-main mb-6 md:mb-10">Wishlists</h1>
           <EmptyState
             icon="heart"
             title="Sign in to save your favorites"
@@ -29,11 +29,11 @@ export default function WishlistPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-12">
-        <div className="flex items-center justify-between mb-10">
-          <h1 className="text-[32px] font-bold text-text-main">Wishlists</h1>
+      <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-6 md:py-12">
+        <div className="flex items-center justify-between mb-6 md:mb-10">
+          <h1 className="text-[24px] md:text-[32px] font-bold text-text-main">Wishlists</h1>
           {wishlist.length > 0 && (
-            <span className="text-text-muted">{wishlist.length} saved</span>
+            <span className="text-text-muted text-sm">{wishlist.length} saved</span>
           )}
         </div>
 

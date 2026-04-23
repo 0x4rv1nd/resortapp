@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Star } from '@mui/icons-material';
+import { Star, ExpandMore } from '@mui/icons-material';
 import { CircularProgress } from '@mui/material';
 import { formatRupee } from '@/lib/formatRupee';
 import { encryptData } from '@/lib/encrypt';
@@ -27,6 +27,7 @@ export default function BookingWidget({
   const { data: session } = useSession();
   const router = useRouter();
   const [isCheckingAvailability, setIsCheckingAvailability] = React.useState(false);
+  const [showMobileExpanded, setShowMobileExpanded] = useState(false);
   
   React.useEffect(() => {
     if (checkIn && checkOut) {
@@ -82,51 +83,30 @@ export default function BookingWidget({
   };
 
   return (
-    <div className="
-      lg:sticky lg:top-28 
-      bg-white border-t lg:border border-border-light 
-      lg:rounded-2xl p-4 lg:p-6 
-      shadow-[0_-4px_12px_rgba(0,0,0,0.05)] lg:shadow-xl 
-      fixed bottom-0 left-0 right-0 lg:static 
-      z-50 lg:z-10
-      w-full lg:max-w-[400px] lg:ml-auto
-    ">
-      <div className="flex justify-between items-center lg:items-baseline mb-4 lg:mb-6">
-        <div className="hidden lg:block">
-          <span className="text-[22px] font-bold text-text-main">{formatRupee(price)}</span>
-          <span className="text-[16px] text-text-main font-normal"> night</span>
-        </div>
-        <div className="lg:hidden flex flex-col">
-           <div className="flex items-center gap-1">
-             <span className="text-[18px] font-bold text-text-main">{formatRupee(price)}</span>
-             <span className="text-[14px] text-text-main font-normal"> night</span>
-           </div>
-           <div className="flex items-center gap-1">
-             <Star sx={{ fontSize: 12 }} className="text-text-main" />
-             <span className="text-[12px] font-bold text-text-main">{rating}</span>
-           </div>
-        </div>
-        <div className="hidden lg:flex items-center gap-1">
-          <Star sx={{ fontSize: 14 }} className="text-text-main" />
-          <span className="text-[14px] font-bold text-text-main">{rating}</span>
-          <span className="text-text-muted text-[14px]">·</span>
-          <span className="text-text-muted text-[14px] underline cursor-pointer">{reviewsCount} reviews</span>
+    <>
+      {/* Desktop Widget */}
+      <div className="
+        hidden lg:block
+        lg:sticky lg:top-28 
+        bg-white border border-border-light 
+        lg:rounded-2xl p-6 
+        shadow-xl 
+        z-10
+        w-full lg:max-w-[400px] lg:ml-auto
+      ">
+        <div className="flex justify-between items-baseline mb-6">
+          <div>
+            <span className="text-[22px] font-bold text-text-main">{formatRupee(price)}</span>
+            <span className="text-[16px] text-text-main font-normal"> night</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Star sx={{ fontSize: 14 }} className="text-text-main" />
+            <span className="text-[14px] font-bold text-text-main">{rating}</span>
+            <span className="text-text-muted text-[14px]">·</span>
+            <span className="text-text-muted text-[14px] underline cursor-pointer">{reviewsCount} reviews</span>
+          </div>
         </div>
 
-        <button 
-          onClick={handleReserve}
-          disabled={isCheckingAvailability || loading}
-          className="lg:hidden bg-brand text-white px-8 py-3 rounded-xl font-bold text-[15px] hover:bg-brand-dark transition-all active:scale-95 disabled:opacity-70"
-        >
-          {isCheckingAvailability || loading ? (
-            <CircularProgress size={18} color="inherit" />
-          ) : (
-            'Reserve'
-          )}
-        </button>
-      </div>
-
-      <div className="hidden lg:block">
         <div className="border border-border-main rounded-xl overflow-hidden mb-4">
           <div className="flex border-b border-border-main">
             <div className="flex-1 p-3 border-r border-border-main hover:bg-bg-offset transition-colors cursor-pointer relative overflow-hidden">
@@ -215,6 +195,99 @@ export default function BookingWidget({
           </button>
         </div>
       </div>
-    </div>
+
+      {/* Mobile Sticky Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] bg-white border-t border-border-light shadow-[0_-4px_16px_rgba(0,0,0,0.08)]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        {/* Expandable date/guest picker */}
+        {showMobileExpanded && (
+          <div className="px-4 pt-4 pb-2 border-b border-border-light animate-slide-up">
+            <div className="grid grid-cols-2 gap-3 mb-3">
+              <div className="border border-border-main rounded-xl p-2.5">
+                <label className="block text-[9px] font-black uppercase text-text-main tracking-wider mb-0.5">Check-in</label>
+                <input 
+                  type="date"
+                  value={checkIn}
+                  min={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => {
+                    setCheckIn(e.target.value);
+                    if (checkOut && new Date(e.target.value) >= new Date(checkOut)) {
+                      setCheckOut('');
+                    }
+                  }}
+                  onClick={(e) => e.currentTarget.showPicker?.()}
+                  className="bg-transparent border-none outline-none text-[14px] text-text-main w-full font-medium cursor-pointer"
+                />
+              </div>
+              <div className="border border-border-main rounded-xl p-2.5">
+                <label className="block text-[9px] font-black uppercase text-text-main tracking-wider mb-0.5">Check-out</label>
+                <input 
+                  type="date" 
+                  value={checkOut}
+                  min={checkIn || new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setCheckOut(e.target.value)}
+                  onClick={(e) => e.currentTarget.showPicker?.()}
+                  className="bg-transparent border-none outline-none text-[14px] text-text-main w-full font-medium cursor-pointer"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="border border-border-main rounded-xl p-2.5">
+                <label className="block text-[9px] font-black uppercase text-text-main tracking-wider mb-0.5">Guests</label>
+                <input 
+                  type="number"
+                  min={1}
+                  max={maxGuests}
+                  value={guests}
+                  onChange={(e) => setGuests(parseInt(e.target.value) || 1)}
+                  className="bg-transparent border-none outline-none text-[14px] text-text-main w-full font-medium"
+                />
+              </div>
+              <div className="border border-border-main rounded-xl p-2.5">
+                <label className="block text-[9px] font-black uppercase text-text-main tracking-wider mb-0.5">Rooms</label>
+                <input 
+                  type="number"
+                  min={1}
+                  value={rooms}
+                  onChange={(e) => setRooms(parseInt(e.target.value) || 1)}
+                  className="bg-transparent border-none outline-none text-[14px] text-text-main w-full font-medium"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between px-4 py-3">
+          <button 
+            onClick={() => setShowMobileExpanded(!showMobileExpanded)}
+            className="flex flex-col active:opacity-70"
+          >
+            <div className="flex items-center gap-1">
+              <span className="text-[16px] font-bold text-text-main">{formatRupee(price)}</span>
+              <span className="text-[13px] text-text-main font-normal">night</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[12px] text-brand font-semibold underline flex items-center gap-0.5">
+                {checkIn && checkOut ? `${nights} nights · ${formatRupee(total)} total` : 'Select dates'}
+                <ExpandMore sx={{ fontSize: 14, transform: showMobileExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+              </span>
+            </div>
+          </button>
+          
+          <button 
+            onClick={handleReserve}
+            disabled={isCheckingAvailability || loading}
+            className="bg-brand text-white px-6 py-3 rounded-xl font-bold text-[15px] hover:bg-brand-dark transition-all active:scale-95 disabled:opacity-70"
+          >
+            {isCheckingAvailability || loading ? (
+              <CircularProgress size={18} color="inherit" />
+            ) : (
+              'Reserve'
+            )}
+          </button>
+        </div>
+      </div>
+    </>
   );
 }

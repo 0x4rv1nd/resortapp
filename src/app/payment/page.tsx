@@ -150,19 +150,19 @@ export default function PaymentPage() {
   if (success) {
     return (
       <main className="min-h-screen bg-white pb-20">
-        <div className="max-w-[1120px] mx-auto px-4 md:px-10 py-8 md:py-16">
-          <div className="flex items-center gap-4 mb-8">
+        <div className="max-w-[1120px] mx-auto px-4 md:px-10 py-6 md:py-16">
+          <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
             <button onClick={() => router.back()} className="p-2 hover:bg-bg-offset rounded-full transition-colors">
-              <ChevronLeft sx={{ fontSize: 24 }} />
+              <ChevronLeft sx={{ fontSize: { xs: 22, md: 24 } }} />
             </button>
-            <h1 className="text-[32px] font-bold text-text-main">Payment successful!</h1>
+            <h1 className="text-[22px] md:text-[32px] font-bold text-text-main">Payment successful!</h1>
           </div>
-          <div className="flex flex-col items-center justify-center py-20 text-center animate-in fade-in zoom-in duration-500">
-            <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6">
-              <CheckCircle sx={{ fontSize: 40 }} />
+          <div className="flex flex-col items-center justify-center py-16 md:py-20 text-center animate-in fade-in zoom-in duration-500">
+            <div className="w-16 h-16 md:w-20 md:h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 md:mb-6">
+              <CheckCircle sx={{ fontSize: { xs: 32, md: 40 } }} />
             </div>
-            <h2 className="text-[24px] font-bold text-text-main mb-2">Payment successful!</h2>
-            <p className="text-text-muted max-w-md">
+            <h2 className="text-[20px] md:text-[24px] font-bold text-text-main mb-2">Payment successful!</h2>
+            <p className="text-text-muted max-w-md text-sm md:text-base">
               Your booking has been confirmed. Redirecting you to your bookings...
             </p>
           </div>
@@ -173,22 +173,23 @@ export default function PaymentPage() {
 
   return (
     <main className="min-h-screen bg-white pb-20">
-      <div className="max-w-[1120px] mx-auto px-4 md:px-10 py-8 md:py-16">
-        <div className="flex items-center gap-4 mb-8">
-          <button onClick={() => router.back()} className="p-2 hover:bg-bg-offset rounded-full transition-colors">
-            <ChevronLeft sx={{ fontSize: 24 }} />
+      <div className="max-w-[1120px] mx-auto px-4 md:px-10 py-4 md:py-16">
+        <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+          <button onClick={() => router.back()} className="p-2 -ml-2 hover:bg-bg-offset rounded-full transition-colors active:scale-95">
+            <ChevronLeft sx={{ fontSize: { xs: 22, md: 24 } }} />
           </button>
-          <h1 className="text-[32px] font-bold text-text-main">Confirm and pay</h1>
+          <h1 className="text-[22px] md:text-[32px] font-bold text-text-main">Confirm and pay</h1>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          <div className="space-y-10">
-            <section className="space-y-6">
-              <h2 className="text-[22px] font-semibold text-text-main">Your trip</h2>
+        {/* Mobile: stacked, show resort card first; Desktop: side by side */}
+        <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-6 lg:gap-20">
+          <div className="space-y-6 md:space-y-10">
+            <section className="space-y-4 md:space-y-6">
+              <h2 className="text-[18px] md:text-[22px] font-semibold text-text-main">Your trip</h2>
               <div className="flex justify-between items-start">
                 <div>
-                  <h4 className="font-semibold text-text-main">Dates</h4>
-                  <p className="text-text-muted">
+                  <h4 className="font-semibold text-text-main text-[14px] md:text-base">Dates</h4>
+                  <p className="text-text-muted text-[13px] md:text-base">
                     {bookingData.flexibleDates 
                       ? 'Dates to be arranged with host' 
                       : `${dayjs(bookingData.checkInDate).format('MMM D')} – ${dayjs(bookingData.checkOutDate).format('MMM D, YYYY')}`
@@ -198,26 +199,26 @@ export default function PaymentPage() {
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h4 className="font-semibold text-text-main">Guests</h4>
-                  <p className="text-text-muted">{bookingData.numberOfGuests} guest{bookingData.numberOfGuests > 1 ? 's' : ''}, {bookingData.numberOfRooms} room{bookingData.numberOfRooms > 1 ? 's' : ''}</p>
+                  <h4 className="font-semibold text-text-main text-[14px] md:text-base">Guests</h4>
+                  <p className="text-text-muted text-[13px] md:text-base">{bookingData.numberOfGuests} guest{bookingData.numberOfGuests > 1 ? 's' : ''}, {bookingData.numberOfRooms} room{bookingData.numberOfRooms > 1 ? 's' : ''}</p>
                 </div>
               </div>
             </section>
 
             <hr className="border-border-light" />
 
-            <section className="space-y-6">
-              <h2 className="text-[22px] font-semibold text-text-main">Pay with</h2>
+            <section className="space-y-4 md:space-y-6">
+              <h2 className="text-[18px] md:text-[22px] font-semibold text-text-main">Pay with</h2>
               
               <div className="border border-border-main rounded-xl overflow-hidden">
                 <button 
                   onClick={handleRazorpayPayment}
                   disabled={loading}
-                  className="p-4 border-b border-border-main bg-bg-offset flex justify-between items-center cursor-pointer hover:bg-gray-50 transition-colors w-full text-left"
+                  className="p-3 md:p-4 border-b border-border-main bg-bg-offset flex justify-between items-center cursor-pointer hover:bg-gray-50 transition-colors w-full text-left active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3">
-                    <CreditCard sx={{ color: '#FF385C' }} />
-                    <span className="text-text-main font-medium">Pay with Razorpay</span>
+                    <CreditCard sx={{ color: '#FF385C', fontSize: { xs: 20, md: 24 } }} />
+                    <span className="text-text-main font-medium text-[14px] md:text-base">Pay with Razorpay</span>
                   </div>
                   <div className="p-1.5 bg-brand rounded-full">
                     <div className="w-2 h-2 bg-white rounded-full" />
@@ -225,20 +226,20 @@ export default function PaymentPage() {
                 </button>
               </div>
 
-              <p className="text-sm text-text-muted">
+              <p className="text-xs md:text-sm text-text-muted">
                 Click to proceed with Razorpay payment gateway
               </p>
             </section>
 
-            <section className="pt-4">
+            <section className="pt-2 md:pt-4">
               <button 
                 onClick={handleRazorpayPayment}
                 disabled={loading}
-                className="w-full md:w-fit px-12 py-4 bg-brand text-white font-bold text-[18px] rounded-xl hover:bg-brand-dark transition-all disabled:opacity-50"
+                className="w-full px-8 md:px-12 py-3.5 md:py-4 bg-brand text-white font-bold text-[16px] md:text-[18px] rounded-xl hover:bg-brand-dark transition-all disabled:opacity-50 active:scale-[0.98]"
               >
-                {loading ? <CircularProgress size={24} color="inherit" /> : 'Pay now'}
+                {loading ? <CircularProgress size={22} color="inherit" /> : 'Pay now'}
               </button>
-              <p className="mt-4 text-[12px] text-text-muted flex items-center gap-1">
+              <p className="mt-3 md:mt-4 text-[11px] md:text-[12px] text-text-muted flex items-center gap-1 justify-center">
                 <Lock sx={{ fontSize: 12 }} /> 
                 Secure payment powered by Razorpay
               </p>
@@ -246,9 +247,9 @@ export default function PaymentPage() {
           </div>
 
           <div className="relative">
-            <div className="sticky top-28 border border-border-light rounded-3xl p-6 shadow-trip overflow-hidden">
-              <div className="flex gap-4 mb-6">
-                <div className="relative w-32 aspect-square rounded-xl overflow-hidden bg-bg-offset">
+            <div className="lg:sticky lg:top-28 border border-border-light rounded-2xl md:rounded-3xl p-4 md:p-6 shadow-sm lg:shadow-trip overflow-hidden">
+              <div className="flex gap-3 md:gap-4 mb-4 md:mb-6">
+                <div className="relative w-20 md:w-32 aspect-square rounded-xl overflow-hidden bg-bg-offset flex-shrink-0">
                   <Image 
                     src={bookingData.resortImage || getPlaceholderImage()} 
                     alt="Resort" 
@@ -256,12 +257,12 @@ export default function PaymentPage() {
                     className="object-cover" 
                   />
                 </div>
-                <div className="flex flex-col justify-between py-1">
+                <div className="flex flex-col justify-between py-0.5 md:py-1 min-w-0">
                   <div>
-                    <span className="text-[12px] text-text-muted block">{bookingData.resortLocation || 'Property'}</span>
-                    <h3 className="text-[16px] font-semibold text-text-main leading-tight">{bookingData.resortName}</h3>
+                    <span className="text-[11px] md:text-[12px] text-text-muted block">{bookingData.resortLocation || 'Property'}</span>
+                    <h3 className="text-[14px] md:text-[16px] font-semibold text-text-main leading-tight truncate">{bookingData.resortName}</h3>
                   </div>
-                  <div className="flex items-center gap-1 text-[12px]">
+                  <div className="flex items-center gap-1 text-[11px] md:text-[12px]">
                     <Star sx={{ fontSize: 12 }} />
                     <span className="font-bold">4.95</span>
                     <span className="text-text-muted">(124 reviews)</span>
@@ -269,20 +270,20 @@ export default function PaymentPage() {
                 </div>
               </div>
 
-              <hr className="border-border-light my-6" />
+              <hr className="border-border-light my-4 md:my-6" />
 
-              <h3 className="text-[18px] font-semibold text-text-main mb-6">Price details</h3>
-              <div className="space-y-4 text-[16px] text-text-main">
+              <h3 className="text-[16px] md:text-[18px] font-semibold text-text-main mb-4 md:mb-6">Price details</h3>
+              <div className="space-y-3 md:space-y-4 text-[14px] md:text-[16px] text-text-main">
                 <div className="flex justify-between">
-                  <span className="underline">{formatRupee(bookingData.price)} x {bookingData.numberOfRooms || 1} room x {bookingData.nights || 1} night</span>
-                  <span>{formatRupee(bookingData.totalPrice)}</span>
+                  <span className="underline text-[13px] md:text-[16px]">{formatRupee(bookingData.price)} x {bookingData.numberOfRooms || 1} room x {bookingData.nights || 1} night</span>
+                  <span className="font-medium">{formatRupee(bookingData.totalPrice)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="underline">Service Fee</span>
+                  <span className="underline text-[13px] md:text-[16px]">Service Fee</span>
                   <span>{formatRupee(0)}</span>
                 </div>
-                <hr className="border-border-light pt-2" />
-                <div className="flex justify-between font-bold text-[18px]">
+                <hr className="border-border-light pt-1 md:pt-2" />
+                <div className="flex justify-between font-bold text-[16px] md:text-[18px]">
                   <span>Total (INR)</span>
                   <span>{formatRupee(bookingData.totalPrice)}</span>
                 </div>

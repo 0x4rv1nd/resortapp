@@ -73,8 +73,8 @@ export default function BookingsPage() {
   if (sessionStatus === 'unauthenticated') {
     return (
       <main className="min-h-screen bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-12">
-          <h1 className="text-[32px] font-bold text-text-main mb-10">Trips</h1>
+        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-8 md:py-12">
+          <h1 className="text-[24px] md:text-[32px] font-bold text-text-main mb-6 md:mb-10">Trips</h1>
           <EmptyState
             icon="calendar"
             title="Sign in to view your trips"
@@ -99,8 +99,8 @@ export default function BookingsPage() {
   if (error) {
     return (
       <main className="min-h-screen bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-12">
-          <h1 className="text-[32px] font-bold text-text-main mb-10">Trips</h1>
+        <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-8 md:py-12">
+          <h1 className="text-[24px] md:text-[32px] font-bold text-text-main mb-6 md:mb-10">Trips</h1>
           <ErrorState
             title="Failed to load bookings"
             message={error}
@@ -113,41 +113,46 @@ export default function BookingsPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-12">
-        <h1 className="text-[32px] font-bold text-text-main mb-10">Trips</h1>
+      <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-6 md:py-12">
+        <h1 className="text-[24px] md:text-[32px] font-bold text-text-main mb-6 md:mb-10">Trips</h1>
 
         {bookings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="space-y-4 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-6 lg:gap-8">
             {bookings.map((booking) => (
               <div key={booking.id} className="group border border-border-light rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image 
-                    src={booking.resortImage || getPlaceholderImage()} 
-                    alt={booking.resortName}
-                    fill
-                    className="object-cover"
-                  />
-                  <div className="absolute top-3 right-3">
-                    <span className={`px-3 py-1 rounded-full text-[12px] font-bold uppercase tracking-wider backdrop-blur-sm ${getStatusColor(booking.status)}`}>
-                      {booking.status}
-                    </span>
-                  </div>
-                </div>
-                
-                <div className="p-4 space-y-2">
-                  <h3 className="font-bold text-[18px] text-text-main truncate">{booking.resortName}</h3>
-                  <div className="flex flex-col text-text-muted text-[14px]">
-                    <span>{dayjs(booking.checkInDate).format('MMM D')} – {dayjs(booking.checkOutDate).format('MMM D, YYYY')}</span>
-                    <span className="font-medium mt-1">{formatRupee(booking.totalPrice)} total</span>
+                {/* Mobile: horizontal card layout; Desktop: vertical card */}
+                <div className="flex md:flex-col">
+                  <div className="relative w-28 md:w-full aspect-square md:aspect-[4/3] flex-shrink-0">
+                    <Image 
+                      src={booking.resortImage || getPlaceholderImage()} 
+                      alt={booking.resortName}
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute top-2 right-2 md:top-3 md:right-3">
+                      <span className={`px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-[12px] font-bold uppercase tracking-wider backdrop-blur-sm ${getStatusColor(booking.status)}`}>
+                        {booking.status}
+                      </span>
+                    </div>
                   </div>
                   
-                  <div className="pt-4 flex gap-3">
-                    <Link href={`/resorts/${booking.resortId}`} className="flex-1 text-center py-2.5 bg-bg-offset rounded-lg text-[14px] font-bold text-text-main border border-border-main hover:bg-white transition-colors">
-                      View Resort
-                    </Link>
-                    <Link href={`/bookings/${booking.id}`} className="flex-1 py-2.5 bg-black text-white rounded-lg text-[14px] font-bold text-center hover:bg-gray-800 transition-colors">
-                      Details
-                    </Link>
+                  <div className="flex-1 p-3 md:p-4 space-y-1 md:space-y-2 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-bold text-[15px] md:text-[18px] text-text-main truncate">{booking.resortName}</h3>
+                      <div className="flex flex-col text-text-muted text-[12px] md:text-[14px]">
+                        <span>{dayjs(booking.checkInDate).format('MMM D')} – {dayjs(booking.checkOutDate).format('MMM D, YYYY')}</span>
+                        <span className="font-medium mt-0.5 md:mt-1">{formatRupee(booking.totalPrice)} total</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-2 md:gap-3 pt-2 md:pt-4">
+                      <Link href={`/resorts/${booking.resortId}`} className="flex-1 text-center py-2 md:py-2.5 bg-bg-offset rounded-lg text-[12px] md:text-[14px] font-bold text-text-main border border-border-main hover:bg-white transition-colors active:scale-95">
+                        View
+                      </Link>
+                      <Link href={`/bookings/${booking.id}`} className="flex-1 py-2 md:py-2.5 bg-black text-white rounded-lg text-[12px] md:text-[14px] font-bold text-center hover:bg-gray-800 transition-colors active:scale-95">
+                        Details
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

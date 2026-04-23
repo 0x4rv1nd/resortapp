@@ -11,6 +11,7 @@ import {
   House
 } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 
 const categories = [
   { label: 'Trending', icon: LocalFireDepartment },
@@ -30,28 +31,29 @@ export default function CategoryFilter({ selectedCategory, onCategoryChange }: C
   const router = useRouter();
 
   return (
-    <div className="flex items-center justify-between w-full h-20">
+    <div className="flex items-center justify-between w-full h-20 bg-white">
 
       {/* Categories Scroll */}
-      <div className="flex items-center justify-between overflow-x-auto no-scrollbar scroll-smooth flex-grow py-2">
+      <div className="flex items-center overflow-x-auto no-scrollbar scroll-smooth flex-grow py-2 gap-2">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isActive = selectedCategory === cat.label;
 
           return (
-            <button
+            <motion.button
               key={cat.label}
+              whileTap={{ scale: 0.95 }}
               onClick={() => onCategoryChange(cat.label)}
               className={`
-                flex flex-col items-center gap-2.5 min-w-fit cursor-pointer group transition-all relative pt-2 pb-1 px-4
+                flex flex-col items-center gap-2 min-w-fit cursor-pointer group transition-all relative pt-2 pb-1 px-4
                 ${isActive ? 'opacity-100' : 'opacity-60 hover:opacity-100'}
               `}
             >
               <div className={`
-                transition-all duration-300 transform group-hover:scale-110
+                transition-all duration-300 transform
                 ${isActive ? 'text-brand' : 'group-hover:text-text-main'}
               `}>
-                <Icon sx={{ fontSize: 26 }} />
+                <Icon sx={{ fontSize: 24 }} />
               </div>
 
               <span className={`
@@ -62,25 +64,27 @@ export default function CategoryFilter({ selectedCategory, onCategoryChange }: C
               </span>
 
               {/* Active Indicator */}
-              <div className={`
-                absolute -bottom-[8px] left-2 right-2 h-[2.5px] rounded-full transition-all duration-300
-                ${isActive 
-                  ? 'bg-text-main opacity-100 scale-x-100' 
-                  : 'bg-transparent opacity-0 scale-x-0 group-hover:bg-border-main group-hover:opacity-40 group-hover:scale-x-75'}
-              `} />
-            </button>
+              {isActive && (
+                <motion.div 
+                  layoutId="active-category"
+                  className="absolute -bottom-[1px] left-2 right-2 h-[2.5px] bg-text-main rounded-full"
+                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                />
+              )}
+            </motion.button>
           );
         })}
       </div>
 
-      {/* ✅ Filters Button */}
-      <button 
+      {/* Filters Button */}
+      <motion.button 
+        whileTap={{ scale: 0.95 }}
         onClick={() => router.push('/?filters=open')}
-        className="flex flex-shrink-0 ml-6 items-center gap-2.5 border border-border-light rounded-xl px-4 py-3 hover:border-[#222222] hover:bg-bg-offset transition-all text-[13px] font-bold text-text-main shadow-sm active:scale-95 bg-white"
+        className="flex flex-shrink-0 ml-4 items-center gap-2 border border-border-light rounded-xl px-4 py-2.5 hover:border-[#222222] transition-all text-[12px] font-bold text-text-main shadow-sm bg-white"
       >
         <Tune sx={{ fontSize: 18 }} />
         <span className="hidden sm:inline">Filters</span>
-      </button>
+      </motion.button>
 
     </div>
   );

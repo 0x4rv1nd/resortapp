@@ -104,19 +104,19 @@ export default function UnifiedLogin() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       {/* Left Side - Form */}
-      <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="w-full max-w-md space-y-8">
+      <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 bg-white py-8 md:py-0">
+        <div className="w-full max-w-md space-y-6 md:space-y-8">
           {/* Logo */}
           <div className="text-center">
-            <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg">
-              <BeachAccess sx={{ fontSize: 36, color: '#fff' }} />
+            <div className="mx-auto w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl md:rounded-2xl flex items-center justify-center shadow-lg">
+              <BeachAccess sx={{ fontSize: { xs: 26, md: 36 }, color: '#fff' }} />
             </div>
-            <h2 className="mt-6 text-3xl font-bold text-gray-900 tracking-tight">
+            <h2 className="mt-4 md:mt-6 text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
               Welcome back
             </h2>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-1 md:mt-2 text-sm text-gray-600">
               Sign in to access your account
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function UnifiedLogin() {
           )}
 
           {/* Login Form */}
-          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+          <form className="mt-6 md:mt-8 space-y-5 md:space-y-6" onSubmit={handleSubmit}>
             <div className="space-y-5">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
@@ -251,24 +251,24 @@ export default function UnifiedLogin() {
           />
 
           {/* Demo Accounts */}
-          <div className="mt-8 pt-6 border-t border-gray-100">
-            <p className="text-xs text-gray-500 text-center mb-3">Demo accounts:</p>
+          <div className="mt-6 md:mt-8 pt-4 md:pt-6 border-t border-gray-100">
+            <p className="text-xs text-gray-500 text-center mb-2 md:mb-3">Demo accounts:</p>
             <div className="grid grid-cols-3 gap-2 text-xs">
               <button 
                 onClick={() => { setEmail('superadmin@resort.com'); setPassword('password123'); }}
-                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors"
+                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors active:scale-95"
               >
                 Admin
               </button>
               <button 
                 onClick={() => { setEmail('owner@resort.com'); setPassword('password123'); }}
-                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors"
+                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors active:scale-95"
               >
                 Owner
               </button>
               <button 
                 onClick={() => { setEmail('manager@resort.com'); setPassword('password123'); }}
-                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors"
+                className="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-gray-600 text-center transition-colors active:scale-95"
               >
                 Manager
               </button>

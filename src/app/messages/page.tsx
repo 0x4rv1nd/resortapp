@@ -129,7 +129,7 @@ export default function MessagesPage() {
   }
 
   return (
-    <main className="max-w-[1120px] mx-auto px-4 md:px-10 py-6 h-[calc(100vh-80px)] flex gap-6">
+    <main className="max-w-[1120px] mx-auto px-4 md:px-10 py-3 md:py-6 h-[calc(100vh-80px-56px)] md:h-[calc(100vh-80px)] flex gap-3 md:gap-6">
       
       {/* Inbox Sidebar */}
       <div className={`w-full md:w-1/3 h-full flex flex-col bg-white border border-border-light rounded-xl overflow-hidden shadow-sm ${showChatOnMobile ? 'hidden md:flex' : 'flex'}`}>

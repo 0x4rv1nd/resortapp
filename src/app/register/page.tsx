@@ -118,19 +118,19 @@ export default function UnifiedRegister() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       {/* Left Side - Form */}
-      <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="w-full max-w-md space-y-8">
+      <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 bg-white py-6 md:py-0">
+        <div className="w-full max-w-md space-y-5 md:space-y-8">
           {/* Logo */}
           <div className="text-center">
-            <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg">
-              <BeachAccess sx={{ fontSize: 36, color: '#fff' }} />
+            <div className="mx-auto w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl md:rounded-2xl flex items-center justify-center shadow-lg">
+              <BeachAccess sx={{ fontSize: { xs: 26, md: 36 }, color: '#fff' }} />
             </div>
-            <h2 className="mt-6 text-3xl font-bold text-gray-900 tracking-tight">
+            <h2 className="mt-4 md:mt-6 text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
               Create your account
             </h2>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-1 md:mt-2 text-sm text-gray-600">
               Join us and start booking amazing stays
             </p>
           </div>
@@ -156,8 +156,8 @@ export default function UnifiedRegister() {
           )}
 
           {/* Register Form */}
-          <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-            <div className="space-y-4">
+          <form className="mt-5 md:mt-8 space-y-4 md:space-y-5" onSubmit={handleSubmit}>
+            <div className="space-y-3 md:space-y-4">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1.5">
                   Full Name *

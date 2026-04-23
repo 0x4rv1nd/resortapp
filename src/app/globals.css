@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@theme {
+  --font-inter: "Inter", system-ui, sans-serif;
+  
+  --color-brand: #0064D2;
+  --color-brand-dark: #004D9E;
+  
+  --color-text-main: #222222;
+  --color-text-muted: #717171;
+  
+  --color-bg-base: #FFFFFF;
+  --color-bg-offset: #F7F7F7;
+  
+  --color-border-light: #EBEBEB;
+  --color-border-main: #DDDDDD;
+
+  --shadow-airbnb: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-airbnb-hover: 0 12px 20px rgba(0, 0, 0, 0.15);
+  
+  --radius-airbnb: 12px;
+  --radius-airbnb-lg: 24px;
+  --radius-airbnb-full: 9999px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #222222;
+  --primary: #0064D2;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Airbnb Style Components */
+.airbnb-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.airbnb-button-primary {
+  background-color: var(--color-brand);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.airbnb-button-primary:hover {
+  background-color: var(--color-brand-dark);
+}
+
+.airbnb-button-primary:active {
+  transform: scale(0.95);
+}
+
+.airbnb-button-secondary {
+  background-color: white;
+  border: 1px solid var(--color-text-main);
+  color: var(--color-text-main);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.airbnb-button-secondary:hover {
+  background-color: var(--color-bg-offset);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
